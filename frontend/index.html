@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CloudMonitor Pro</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- =====================================================
+             SIDEBAR
+        ====================================================== -->
+
+        <aside class="sidebar">
+
+            <!-- Logo -->
+
+            <div class="logo">
+
+                <i class="fa-solid fa-cloud"></i>
+
+                <h2>
+                    CloudMonitor
+                    <span class="tag">PRO</span>
+                </h2>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <nav>
+
+                <ul>
+
+                    <!-- Dashboard -->
+
+                    <li class="active" data-view="dashboard">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>Dashboard</span>
+
+                    </li>
+
+
+                    <!-- EC2 -->
+
+                    <li id="navEC2" data-view="ec2">
+
+                        <i class="fa-solid fa-server"></i>
+
+                        <span>EC2</span>
+
+                    </li>
+
+
+                    <!-- S3 -->
+
+                    <li data-view="s3">
+
+                        <i class="fa-solid fa-database"></i>
+
+                        <span>S3 Buckets</span>
+
+                    </li>
+
+
+                    <!-- RDS -->
+
+                    <li data-view="rds">
+
+                        <i class="fa-solid fa-database"></i>
+
+                        <span>RDS</span>
+
+                    </li>
+
+
+                    <!-- Lambda -->
+
+                    <li data-view="lambda">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                        <span>Lambda</span>
+
+                    </li>
+
+
+                    <!-- CloudWatch -->
+
+                    <li data-view="cloudwatch">
+
+                        <i class="fa-solid fa-cloud"></i>
+
+                        <span>CloudWatch</span>
+
+                    </li>
+
+
+                    <!-- Alerts -->
+
+                    <li data-view="alerts">
+
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+
+                        <span>Alerts</span>
+
+                        <span class="nav-alert-badge" id="navAlertBadge" style="display:none;"></span>
+
+                    </li>
+
+
+                    <!-- Settings -->
+
+                    <li data-view="settings">
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        <span>Settings</span>
+
+                    </li>
+
+                </ul>
+
+            </nav>
+
+
+            <!-- Sidebar Footer -->
+
+            <div class="sidebar-footer">
+
+                <span class="dot-live"></span>
+
+                <span>
+                    ap-south-1 &middot; connected
+                </span>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MAIN CONTENT
+        ====================================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =================================================
+                 TOPBAR
+            ================================================== -->
+
+            <header class="topbar">
+
+                <div>
+
+                    <h1>Dashboard</h1>
+
+                    <div class="topbar-sub">
+
+                        <p>
+                            Cloud resource monitoring &amp; alerting
+                        </p>
+
+                        <span class="status-ticker">
+
+                            <span class="dot-live"></span>
+
+                            <span id="tickerText">
+                                All systems operational
+                            </span>
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Header Right -->
+
+                <div class="header-right">
+
+
+                    <!-- Telemetry Clock -->
+
+                    <div
+                        class="telemetry-clock"
+                        id="telemetryClock"
+                    >
+
+                        00:00:00
+
+                        <span>
+                            Local time
+                        </span>
+
+                    </div>
+
+
+                    <!-- Search -->
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-search"></i>
+
+                        <input
+                            type="text"
+                            id="globalSearchInput"
+                            placeholder="Search resources"
+                            autocomplete="off"
+                        >
+
+                        <span class="search-kbd">&#8984;K</span>
+
+                    </div>
+
+
+                    <!-- Profile -->
+
+                    <div class="profile">
+
+                        <img
+                            src="https://ui-avatars.com/api/?name=OK&background=00E5A0&color=05130E&bold=true"
+                            alt="Profile"
+                        >
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 DASHBOARD
+            ================================================== -->
+
+            <section class="dashboard" data-view-panel="dashboard">
+
+
+                <!-- =================================================
+                     SUMMARY CARDS
+                ================================================== -->
+
+                <div class="cards">
+
+
+                    <!-- =================================================
+                         EC2 CARD
+                    ================================================== -->
+
+                    <div class="card" data-view="ec2">
+
+                        <span class="bracket tl"></span>
+                        <span class="bracket tr"></span>
+                        <span class="bracket bl"></span>
+                        <span class="bracket br"></span>
+
+
+                        <div class="card-top">
+
+                            <div>
+
+                                <p class="card-label">
+                                    Running EC2
+                                </p>
+
+                                <h2 id="runningInstances">
+                                    0
+                                </h2>
+
+                            </div>
+
+
+                            <div class="icon blue">
+
+                                <i class="fa-solid fa-server"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-bottom">
+
+                            <span class="status success">
+                                Running
+                            </span>
+
+                            <svg
+                                class="sparkline"
+                                width="60"
+                                height="24"
+                                viewBox="0 0 60 24"
+                                fill="none"
+                            >
+
+                                <polyline
+                                    points="0,18 10,14 20,16 30,9 40,12 50,6 60,8"
+                                    stroke="#3B9EFF"
+                                    stroke-width="1.6"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         S3 CARD
+                    ================================================== -->
+
+                    <div class="card" data-view="s3">
+
+                        <span class="bracket tl"></span>
+                        <span class="bracket tr"></span>
+                        <span class="bracket bl"></span>
+                        <span class="bracket br"></span>
+
+
+                        <div class="card-top">
+
+                            <div>
+
+                                <p class="card-label">
+                                    S3 Buckets
+                                </p>
+
+                                <h2 id="bucketCount">
+                                    0
+                                </h2>
+
+                            </div>
+
+
+                            <div class="icon orange">
+
+                                <i class="fa-solid fa-database"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-bottom">
+
+                            <span class="status warning">
+                                Storage
+                            </span>
+
+                            <svg
+                                class="sparkline"
+                                width="60"
+                                height="24"
+                                viewBox="0 0 60 24"
+                                fill="none"
+                            >
+
+                                <polyline
+                                    points="0,16 10,16 20,15 30,13 40,13 50,11 60,10"
+                                    stroke="#FFB020"
+                                    stroke-width="1.6"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         RDS CARD — NEW
+                    ================================================== -->
+
+                    <div class="card" data-view="rds">
+
+                        <span class="bracket tl"></span>
+                        <span class="bracket tr"></span>
+                        <span class="bracket bl"></span>
+                        <span class="bracket br"></span>
+
+
+                        <div class="card-top">
+
+                            <div>
+
+                                <p class="card-label">
+                                    RDS Databases
+                                </p>
+
+                                <h2 id="totalDatabases">
+                                    0
+                                </h2>
+
+                            </div>
+
+
+                            <div class="icon green">
+
+                                <i class="fa-solid fa-database"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-bottom">
+
+                            <span class="status success">
+                                Available
+                            </span>
+
+                            <svg
+                                class="sparkline"
+                                width="60"
+                                height="24"
+                                viewBox="0 0 60 24"
+                                fill="none"
+                            >
+
+                                <polyline
+                                    points="0,15 10,13 20,14 30,10 40,12 50,8 60,9"
+                                    stroke="#00E5A0"
+                                    stroke-width="1.6"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         LAMBDA CARD — NEW
+                    ================================================== -->
+
+                    <div class="card" data-view="lambda">
+
+                        <span class="bracket tl"></span>
+                        <span class="bracket tr"></span>
+                        <span class="bracket bl"></span>
+                        <span class="bracket br"></span>
+
+
+                        <div class="card-top">
+
+                            <div>
+
+                                <p class="card-label">
+                                    Lambda Functions
+                                </p>
+
+                                <h2 id="totalFunctions">
+                                    0
+                                </h2>
+
+                            </div>
+
+
+                            <div class="icon blue">
+
+                                <i class="fa-solid fa-bolt"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-bottom">
+
+                            <span class="status success">
+                                Active
+                            </span>
+
+                            <svg
+                                class="sparkline"
+                                width="60"
+                                height="24"
+                                viewBox="0 0 60 24"
+                                fill="none"
+                            >
+
+                                <polyline
+                                    points="0,17 10,15 20,16 30,11 40,13 50,7 60,9"
+                                    stroke="#3B9EFF"
+                                    stroke-width="1.6"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         CPU CARD
+                    ================================================== -->
+
+                    <div class="card">
+
+                        <span class="bracket tl"></span>
+                        <span class="bracket tr"></span>
+                        <span class="bracket bl"></span>
+                        <span class="bracket br"></span>
+
+
+                        <div class="card-top">
+
+                            <div>
+
+                                <p class="card-label">
+                                    CPU Usage
+                                </p>
+
+                                <h2 id="cpuUsage">
+                                    0%
+                                </h2>
+
+                            </div>
+
+
+                            <div class="icon green">
+
+                                <i class="fa-solid fa-microchip"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-bottom">
+
+                            <span class="status success">
+                                Healthy
+                            </span>
+
+                            <svg
+                                class="sparkline"
+                                width="60"
+                                height="24"
+                                viewBox="0 0 60 24"
+                                fill="none"
+                            >
+
+                                <polyline
+                                    points="0,14 10,8 20,11 30,4 40,10 50,3 60,9"
+                                    stroke="#00E5A0"
+                                    stroke-width="1.6"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         HEALTH CARD
+                    ================================================== -->
+
+                    <div class="card">
+
+                        <span class="bracket tl"></span>
+                        <span class="bracket tr"></span>
+                        <span class="bracket bl"></span>
+                        <span class="bracket br"></span>
+
+
+                        <div class="card-top">
+
+                            <div>
+
+                                <p class="card-label">
+                                    Health
+                                </p>
+
+                                <h2 id="healthStatus">
+                                    Healthy
+                                </h2>
+
+                            </div>
+
+
+                            <div class="icon red">
+
+                                <i class="fa-solid fa-heart-pulse"></i>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="card-bottom">
+
+                            <span class="status success">
+                                Excellent
+                            </span>
+
+                            <svg
+                                class="sparkline"
+                                width="60"
+                                height="24"
+                                viewBox="0 0 60 24"
+                                fill="none"
+                            >
+
+                                <polyline
+                                    points="0,10 10,12 20,9 30,11 40,8 50,10 60,7"
+                                    stroke="#FF4D6A"
+                                    stroke-width="1.6"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     CHARTS
+                ================================================== -->
+
+                <div class="charts">
+
+
+                    <!-- CPU CHART -->
+
+                    <div class="chart-card">
+
+                        <div class="chart-header">
+
+                            <h3>
+                                CPU Utilization
+                            </h3>
+
+                            <span class="chart-meta">
+                                Last 6 hours
+                            </span>
+
+                        </div>
+
+                        <canvas id="cpuChart"></canvas>
+
+                    </div>
+
+
+                    <!-- NETWORK CHART -->
+
+                    <div class="chart-card">
+
+                        <div class="chart-header">
+
+                            <h3>
+                                Network Traffic
+                            </h3>
+
+                            <span class="chart-meta">
+                                MB &middot; last 30 minutes
+                            </span>
+
+                        </div>
+
+                        <canvas id="networkChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+            <!-- =================================================
+                 EC2 MONITORING VIEW
+            ================================================== -->
+
+            <section class="ec2-view" id="ec2View" data-view-panel="ec2" style="display: none;">
+
+                <!-- =================================================
+                     EC2 PAGE HEADER
+                ================================================== -->
+
+                <div class="resource-page-header">
+
+                    <div>
+
+                        <h2>EC2 Monitoring</h2>
+
+                        <p>
+                            Monitor EC2 instances, CPU, network and disk activity
+                        </p>
+
+                    </div>
+
+                    <div class="resource-page-status">
+
+                        <span class="dot-live"></span>
+
+                        <span>Live monitoring</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     INSTANCE SELECTOR
+                ================================================== -->
+
+                <div class="resource-selector-card">
+
+                    <div class="selector-header">
+
+                        <div>
+
+                            <span class="card-label">
+                                EC2 INSTANCE
+                            </span>
+
+                            <h3>Select Instance</h3>
+
+                        </div>
+
+                        <i class="fa-solid fa-server"></i>
+
+                    </div>
+
+
+                    <select id="ec2InstanceSelect">
+
+                        <option value="">
+                            Loading instances...
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- =================================================
+                     EC2 SUMMARY CARDS
+                ================================================== -->
+
+                <div class="resource-metrics-grid">
+
+                    <!-- CPU -->
+
+                    <div class="resource-metric-card">
+
+                        <div class="metric-icon green">
+
+                            <i class="fa-solid fa-microchip"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="metric-label">
+                                CPU UTILIZATION
+                            </span>
+
+                            <h3 id="ec2CPU">
+                                0%
+                            </h3>
+
+                            <span class="metric-status success">
+                                Healthy
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NETWORK IN -->
+
+                    <div class="resource-metric-card">
+
+                        <div class="metric-icon blue">
+
+                            <i class="fa-solid fa-arrow-down"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="metric-label">
+                                NETWORK IN
+                            </span>
+
+                            <h3 id="ec2NetworkIn">
+                                0 KB
+                            </h3>
+
+                            <span class="metric-status">
+                                Incoming
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NETWORK OUT -->
+
+                    <div class="resource-metric-card">
+
+                        <div class="metric-icon blue">
+
+                            <i class="fa-solid fa-arrow-up"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="metric-label">
+                                NETWORK OUT
+                            </span>
+
+                            <h3 id="ec2NetworkOut">
+                                0 KB
+                            </h3>
+
+                            <span class="metric-status">
+                                Outgoing
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DISK READ -->
+
+                    <div class="resource-metric-card">
+
+                        <div class="metric-icon orange">
+
+                            <i class="fa-solid fa-hard-drive"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="metric-label">
+                                DISK READ OPS
+                            </span>
+
+                            <h3 id="ec2DiskRead">
+                                0
+                            </h3>
+
+                            <span class="metric-status">
+                                Read
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DISK WRITE -->
+
+                    <div class="resource-metric-card">
+
+                        <div class="metric-icon orange">
+
+                            <i class="fa-solid fa-pen-to-square"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="metric-label">
+                                DISK WRITE OPS
+                            </span>
+
+                            <h3 id="ec2DiskWrite">
+                                0
+                            </h3>
+
+                            <span class="metric-status">
+                                Write
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- INSTANCE STATUS -->
+
+                    <div class="resource-metric-card">
+
+                        <div class="metric-icon green">
+
+                            <i class="fa-solid fa-heart-pulse"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="metric-label">
+                                INSTANCE STATUS
+                            </span>
+
+                            <h3 id="ec2InstanceStatus">
+                                —
+                            </h3>
+
+                            <span
+                                class="metric-status success"
+                                id="ec2StatusBadge"
+                            >
+                                Checking
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     EC2 CPU CHART
+                ================================================== -->
+
+                <div class="resource-chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h3>
+                                CPU Utilization
+                            </h3>
+
+                            <span class="chart-meta">
+                                CloudWatch &middot; Last 30 minutes
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="resource-chart-container">
+
+                        <canvas id="ec2CPUChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     EC2 NETWORK CHART
+                ================================================== -->
+
+                <div class="resource-chart-card">
+
+                    <div class="chart-header">
+
+                        <div>
+
+                            <h3>
+                                Network Traffic
+                            </h3>
+
+                            <span class="chart-meta">
+                                Network In &amp; Network Out
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="resource-chart-container">
+
+                        <canvas id="ec2NetworkChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     EC2 INSTANCE INFORMATION
+                ================================================== -->
+
+                <div class="resource-info-card">
+
+                    <div class="chart-header">
+
+                        <h3>
+                            Instance Information
+                        </h3>
+
+                    </div>
+
+
+                    <div class="instance-info-grid">
+
+                        <div>
+
+                            <span class="metric-label">
+                                INSTANCE ID
+                            </span>
+
+                            <strong id="ec2InstanceId">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="metric-label">
+                                STATE
+                            </span>
+
+                            <strong id="ec2InstanceState">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="metric-label">
+                                INSTANCE TYPE
+                            </span>
+
+                            <strong id="ec2InstanceType">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div>
+
+                            <span class="metric-label">
+                                AVAILABILITY ZONE
+                            </span>
+
+                            <strong id="ec2AvailabilityZone">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 S3 BUCKETS VIEW
+            ================================================== -->
+
+            <section class="resource-view" id="s3View" data-view-panel="s3" style="display: none;">
+
+                <div class="resource-page-header">
+                    <div>
+                        <h2>S3 Buckets</h2>
+                        <p>Storage inventory across every bucket in this account</p>
+                    </div>
+                    <div class="resource-page-status">
+                        <span class="dot-live"></span>
+                        <span>Live monitoring</span>
+                    </div>
+                </div>
+
+                <div class="resource-metrics-grid resource-metrics-grid-4">
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon orange"><i class="fa-solid fa-database"></i></div>
+                        <div>
+                            <span class="metric-label">TOTAL BUCKETS</span>
+                            <h3 id="s3TotalBuckets">0</h3>
+                            <span class="metric-status">Across all regions</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon blue"><i class="fa-solid fa-file"></i></div>
+                        <div>
+                            <span class="metric-label">TOTAL OBJECTS</span>
+                            <h3 id="s3TotalObjects">0</h3>
+                            <span class="metric-status">Stored objects</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon green"><i class="fa-solid fa-earth-asia"></i></div>
+                        <div>
+                            <span class="metric-label">REGIONS</span>
+                            <h3 id="s3TotalRegions">0</h3>
+                            <span class="metric-status">In use</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon orange"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <div>
+                            <span class="metric-label">AVG OBJECTS / BUCKET</span>
+                            <h3 id="s3AvgObjects">0</h3>
+                            <span class="metric-status">Distribution</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="resource-table-card">
+
+                    <div class="chart-header cm-table-header">
+                        <div>
+                            <h3>All Buckets</h3>
+                            <span class="chart-meta">Click a column to sort</span>
+                        </div>
+
+                        <div class="table-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="s3SearchInput" placeholder="Filter by name or region" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="cm-table-scroll">
+                        <table class="cm-table" id="s3Table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="bucket_name">Bucket Name</th>
+                                    <th data-sort="region">Region</th>
+                                    <th data-sort="objects">Objects</th>
+                                    <th data-sort="creation_date">Created</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="s3TableBody">
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 RDS VIEW
+            ================================================== -->
+
+            <section class="resource-view" id="rdsView" data-view-panel="rds" style="display: none;">
+
+                <div class="resource-page-header">
+                    <div>
+                        <h2>RDS Monitoring</h2>
+                        <p>Database instances, connections and storage headroom</p>
+                    </div>
+                    <div class="resource-page-status">
+                        <span class="dot-live"></span>
+                        <span>Live monitoring</span>
+                    </div>
+                </div>
+
+                <div class="resource-selector-card">
+                    <div class="selector-header">
+                        <div>
+                            <span class="card-label">RDS DATABASE</span>
+                            <h3>Select Database</h3>
+                        </div>
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <select id="rdsInstanceSelect">
+                        <option value="">Loading databases...</option>
+                    </select>
+                </div>
+
+                <div class="resource-metrics-grid">
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon green"><i class="fa-solid fa-microchip"></i></div>
+                        <div>
+                            <span class="metric-label">CPU UTILIZATION</span>
+                            <h3 id="rdsCPU">0%</h3>
+                            <span class="metric-status success">Healthy</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon blue"><i class="fa-solid fa-link"></i></div>
+                        <div>
+                            <span class="metric-label">CONNECTIONS</span>
+                            <h3 id="rdsConnections">0</h3>
+                            <span class="metric-status">Active sessions</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon orange"><i class="fa-solid fa-hard-drive"></i></div>
+                        <div>
+                            <span class="metric-label">FREE STORAGE</span>
+                            <h3 id="rdsFreeStorage">0 B</h3>
+                            <span class="metric-status">Available</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon blue"><i class="fa-solid fa-arrow-down"></i></div>
+                        <div>
+                            <span class="metric-label">READ IOPS</span>
+                            <h3 id="rdsReadIOPS">0</h3>
+                            <span class="metric-status">Read</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon orange"><i class="fa-solid fa-arrow-up"></i></div>
+                        <div>
+                            <span class="metric-label">WRITE IOPS</span>
+                            <h3 id="rdsWriteIOPS">0</h3>
+                            <span class="metric-status">Write</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon green"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <div>
+                            <span class="metric-label">STATUS</span>
+                            <h3 id="rdsStatus">—</h3>
+                            <span class="metric-status success" id="rdsStatusBadge">Checking</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="resource-chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>CPU Utilization</h3>
+                            <span class="chart-meta">CloudWatch &middot; Last 30 minutes</span>
+                        </div>
+                    </div>
+                    <div class="resource-chart-container">
+                        <canvas id="rdsCPUChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="resource-chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Database Connections</h3>
+                            <span class="chart-meta">CloudWatch &middot; Last 30 minutes</span>
+                        </div>
+                    </div>
+                    <div class="resource-chart-container">
+                        <canvas id="rdsConnectionsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="resource-chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Read &amp; Write IOPS</h3>
+                            <span class="chart-meta">CloudWatch &middot; Last 30 minutes</span>
+                        </div>
+                    </div>
+                    <div class="resource-chart-container">
+                        <canvas id="rdsIOPSChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="resource-info-card">
+                    <div class="chart-header"><h3>Database Information</h3></div>
+                    <div class="instance-info-grid">
+                        <div>
+                            <span class="metric-label">ENGINE</span>
+                            <strong id="rdsEngine">—</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">INSTANCE CLASS</span>
+                            <strong id="rdsInstanceClass">—</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">ENDPOINT</span>
+                            <strong id="rdsEndpoint">—</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">AVAILABILITY ZONE</span>
+                            <strong id="rdsAvailabilityZone">—</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">ALLOCATED STORAGE</span>
+                            <strong id="rdsStorage">—</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">MULTI-AZ</span>
+                            <strong id="rdsMultiAZ">—</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 LAMBDA VIEW
+            ================================================== -->
+
+            <section class="resource-view" id="lambdaView" data-view-panel="lambda" style="display: none;">
+
+                <div class="resource-page-header">
+                    <div>
+                        <h2>Lambda Monitoring</h2>
+                        <p>Invocations, errors and duration for every function</p>
+                    </div>
+                    <div class="resource-page-status">
+                        <span class="dot-live"></span>
+                        <span>Live monitoring</span>
+                    </div>
+                </div>
+
+                <div class="resource-selector-card">
+                    <div class="selector-header">
+                        <div>
+                            <span class="card-label">LAMBDA FUNCTION</span>
+                            <h3>Select Function</h3>
+                        </div>
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <select id="lambdaFunctionSelect">
+                        <option value="">Loading functions...</option>
+                    </select>
+                </div>
+
+                <div class="resource-metrics-grid">
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon blue"><i class="fa-solid fa-bolt"></i></div>
+                        <div>
+                            <span class="metric-label">INVOCATIONS</span>
+                            <h3 id="lambdaInvocations">0</h3>
+                            <span class="metric-status">Last 30 min</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div>
+                            <span class="metric-label">ERRORS</span>
+                            <h3 id="lambdaErrors">0</h3>
+                            <span class="metric-status">Failures</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon green"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div>
+                            <span class="metric-label">DURATION</span>
+                            <h3 id="lambdaDuration">0 ms</h3>
+                            <span class="metric-status">Avg execution</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon orange"><i class="fa-solid fa-hand"></i></div>
+                        <div>
+                            <span class="metric-label">THROTTLES</span>
+                            <h3 id="lambdaThrottles">0</h3>
+                            <span class="metric-status">Rate limited</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon blue"><i class="fa-solid fa-layer-group"></i></div>
+                        <div>
+                            <span class="metric-label">CONCURRENCY</span>
+                            <h3 id="lambdaConcurrency">0</h3>
+                            <span class="metric-status">Concurrent executions</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon green"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <div>
+                            <span class="metric-label">STATE</span>
+                            <h3 id="lambdaState">—</h3>
+                            <span class="metric-status success" id="lambdaStatusBadge">Checking</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="resource-chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Invocations &amp; Errors</h3>
+                            <span class="chart-meta">CloudWatch &middot; Last 30 minutes</span>
+                        </div>
+                    </div>
+                    <div class="resource-chart-container">
+                        <canvas id="lambdaInvocationsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="resource-chart-card">
+                    <div class="chart-header">
+                        <div>
+                            <h3>Duration</h3>
+                            <span class="chart-meta">CloudWatch &middot; Last 30 minutes</span>
+                        </div>
+                    </div>
+                    <div class="resource-chart-container">
+                        <canvas id="lambdaDurationChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="resource-info-card">
+                    <div class="chart-header"><h3>Function Information</h3></div>
+                    <div class="instance-info-grid">
+                        <div>
+                            <span class="metric-label">RUNTIME</span>
+                            <strong id="lambdaRuntime">—</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">MEMORY</span>
+                            <strong id="lambdaMemory">—</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">TIMEOUT</span>
+                            <strong id="lambdaTimeout">—</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">HANDLER</span>
+                            <strong id="lambdaHandler">—</strong>
+                        </div>
+                        <div>
+                            <span class="metric-label">LAST MODIFIED</span>
+                            <strong id="lambdaLastModified">—</strong>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 CLOUDWATCH EXPLORER VIEW
+            ================================================== -->
+
+            <section class="resource-view" id="cloudwatchView" data-view-panel="cloudwatch" style="display: none;">
+
+                <div class="resource-page-header">
+                    <div>
+                        <h2>CloudWatch Explorer</h2>
+                        <p>Pick any monitored resource to see all of its live metrics</p>
+                    </div>
+                    <div class="resource-page-status">
+                        <span class="dot-live"></span>
+                        <span>Live monitoring</span>
+                    </div>
+                </div>
+
+                <div class="cw-alarm-summary" id="cwAlarmSummary"></div>
+
+                <div class="resource-selector-card cw-selector-row">
+
+                    <div class="cw-selector-col">
+                        <div class="selector-header">
+                            <div>
+                                <span class="card-label">RESOURCE TYPE</span>
+                                <h3>Choose Service</h3>
+                            </div>
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <select id="cwResourceType">
+                            <option value="ec2">EC2 Instance</option>
+                            <option value="rds">RDS Database</option>
+                            <option value="lambda">Lambda Function</option>
+                        </select>
+                    </div>
+
+                    <div class="cw-selector-col">
+                        <div class="selector-header">
+                            <div>
+                                <span class="card-label">RESOURCE</span>
+                                <h3>Choose Instance</h3>
+                            </div>
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                        </div>
+                        <select id="cwResourceSelect">
+                            <option value="">Loading...</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="cw-metrics-grid" id="cwMetricsGrid"></div>
+
+            </section>
+
+
+            <!-- =================================================
+                 ALERTS VIEW
+            ================================================== -->
+
+            <section class="resource-view" id="alertsView" data-view-panel="alerts" style="display: none;">
+
+                <div class="resource-page-header">
+                    <div>
+                        <h2>Alerts</h2>
+                        <p>CloudWatch alarms across every monitored resource</p>
+                    </div>
+                    <div class="resource-page-status">
+                        <span class="dot-live"></span>
+                        <span>Live monitoring</span>
+                    </div>
+                </div>
+
+                <div class="resource-metrics-grid resource-metrics-grid-4">
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon blue"><i class="fa-solid fa-bell"></i></div>
+                        <div>
+                            <span class="metric-label">TOTAL ALARMS</span>
+                            <h3 id="alertsTotal">0</h3>
+                            <span class="metric-status">Configured</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div>
+                            <span class="metric-label">IN ALARM</span>
+                            <h3 id="alertsInAlarm">0</h3>
+                            <span class="metric-status">Needs attention</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon green"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <span class="metric-label">OK</span>
+                            <h3 id="alertsOK">0</h3>
+                            <span class="metric-status success">Healthy</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-metric-card">
+                        <div class="metric-icon orange"><i class="fa-solid fa-circle-question"></i></div>
+                        <div>
+                            <span class="metric-label">INSUFFICIENT DATA</span>
+                            <h3 id="alertsInsufficient">0</h3>
+                            <span class="metric-status">Awaiting data</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="resource-table-card">
+
+                    <div class="chart-header cm-table-header">
+                        <div>
+                            <h3>All Alarms</h3>
+                            <span class="chart-meta">Filter by state or search by name</span>
+                        </div>
+
+                        <div class="table-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="alertsSearchInput" placeholder="Search alarms" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="filter-pills" id="alertsFilterPills">
+                        <button class="filter-pill filter-pill-active" data-state="ALL">All</button>
+                        <button class="filter-pill" data-state="ALARM">In alarm</button>
+                        <button class="filter-pill" data-state="OK">OK</button>
+                        <button class="filter-pill" data-state="INSUFFICIENT_DATA">Insufficient data</button>
+                    </div>
+
+                    <div class="alarm-list" id="alertsList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SETTINGS VIEW
+            ================================================== -->
+
+            <section class="resource-view" id="settingsView" data-view-panel="settings" style="display: none;">
+
+                <div class="resource-page-header">
+                    <div>
+                        <h2>Settings</h2>
+                        <p>Account, region and notification preferences</p>
+                    </div>
+                </div>
+
+                <div class="cm-empty-state cm-empty-state-inline">
+                    <i class="fa-solid fa-gear"></i>
+                    <h3>Nothing to configure yet</h3>
+                    <p>Account and notification settings are on the roadmap for CloudMonitor Pro.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =========================================================
+         CHART.JS
+    ========================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <!-- =========================================================
+         APPLICATION JAVASCRIPT
+         Load order matters: utilities and the API layer first,
+         then the shared chart builder, then each page controller,
+         then search, then app.js (which wires it all up on load).
+    ========================================================== -->
+
+    <script src="js/utils.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/chart-helpers.js"></script>
+
+    <script src="js/chart.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/ec2.js"></script>
+    <script src="js/s3.js"></script>
+    <script src="js/rds.js"></script>
+    <script src="js/lambda.js"></script>
+    <script src="js/cloudwatch.js"></script>
+    <script src="js/alerts.js"></script>
+
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

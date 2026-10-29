@@ -1,0 +1,136 @@
+/* ==========================================================
+   CloudMonitor Pro — Design Tokens
+   Direction: mission-control telemetry, not another dark-blue
+   admin template. Bracket-cornered HUD cards, mono readouts,
+   a faint radar grid, live ticking clock in the topbar.
+========================================================== */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    /* Surfaces */
+    --bg: #0A0E17;
+    --bg-glow: #0C1A17;
+    --panel: #10151F;
+    --panel-hover: #141B29;
+    --sidebar: #0B0F18;
+    --border: #1E2734;
+    --border-strong: #2C3644;
+
+    /* Signal colors */
+    --accent: #00E5A0;
+    --accent-dim: rgba(0, 229, 160, .12);
+    --accent-glow: rgba(0, 229, 160, .35);
+
+    --warn: #FFB020;
+    --warn-dim: rgba(255, 176, 32, .12);
+
+    --danger: #FF4D6A;
+    --danger-dim: rgba(255, 77, 106, .14);
+
+    --info: #3B9EFF;
+    --info-dim: rgba(59, 158, 255, .12);
+
+    /* Text */
+    --text: #E7ECF3;
+    --text-muted: #7C8BA1;
+    --text-faint: #4A5568;
+
+    /* Type */
+    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --font-body: 'Inter', sans-serif;
+
+    /* Motion */
+    --ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+
+    /* Faint radar/drafting grid — the world this product monitors */
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+    background-size: 44px 44px;
+    background-position: -1px -1px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -20%;
+    left: 10%;
+    width: 60vw;
+    height: 60vw;
+    max-width: 900px;
+    max-height: 900px;
+    background: radial-gradient(circle, var(--bg-glow) 0%, transparent 68%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -.01em;
+}
+
+::selection {
+    background: var(--accent-glow);
+    color: #05130E;
+}
+
+/* Visible keyboard focus everywhere */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+li:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
