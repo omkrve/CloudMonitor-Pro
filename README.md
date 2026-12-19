@@ -23,8 +23,6 @@ CloudMonitor Pro brings visibility into selected AWS resources and their CloudWa
 - [Configuration Notes](#configuration-notes)
 - [Security Considerations](#security-considerations)
 - [Current Scope and Limitations](#current-scope-and-limitations)
-- [Possible Enhancements](#possible-enhancements)
-- [Author](#author)
 
 ---
 
@@ -449,22 +447,6 @@ This section distinguishes implemented behavior from possible future work:
 - The checked-in dependency list should be updated to include Flask-Cors so a fresh installation can reproduce the backend environment.
 - No automated test suite or deployment pipeline is documented in the inspected repository.
 
----
-
-## Possible Enhancements
-
-Potential next steps to evolve the project:
-
-- Move the AWS region and API base URL into environment-based configuration.
-- Add pagination for S3 object listings and other AWS inventory APIs where needed.
-- Add support for selecting AWS regions and comparing resources across regions.
-- Add user authentication, role-based access, and audit logging.
-- Add configurable CloudWatch alarm thresholds and optional notification delivery.
-- Add automated tests for route handlers and AWS service classes using mocked Boto3 clients.
-- Add structured logging and clearer handling for AWS permission and throttling errors.
-- Package and deploy the backend using a production WSGI server.
-- Add Docker-based development and deployment workflows.
-- Add CI checks for formatting, linting, and automated tests.
 
 ---
 
